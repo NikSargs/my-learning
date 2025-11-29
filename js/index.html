@@ -1,0 +1,23 @@
+<script>
+
+const recordVideoOne = new Promise((resolve, reject) => {
+  resolve("video 1 recorded");
+});
+
+const recordVideoTwo = new Promise((resolve) => {
+  resolve("video 2 recorder");
+});
+
+const recordVideoTree = new Promise((resolve) => {
+  resolve("video 3 recorder");
+});
+
+Promise.all([
+  recordVideoOne,
+  recordVideoTwo,
+  recordVideoTree
+]).then((messages) =>  {
+  console.log(messages)
+})
+
+</script>
