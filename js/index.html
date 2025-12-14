@@ -1,23 +1,59 @@
 <script>
 
-const recordVideoOne = new Promise((resolve, reject) => {
-  resolve("video 1 recorded");
+// console.log('program started');
+
+// let x = new Promise((resolve, reject) => {
+//   setTimeout(() => {
+//     resolve('program is completed')
+//   }, 3000)
+// });
+
+// console.log(x);
+
+// console.log("Program in progress");
+
+// x.then((value) => {
+//   console.log(value);
+// })
+
+// console.log('program started');
+
+// const promise = new Promise((resolve, reject) => {
+//     setTimeout(() => {
+//         resolve()
+//     }, 3000);
+//     setTimeout(() => {
+//         reject()
+//     }, 2000);
+// });
+
+// console.log("Program in progress");
+
+// promise.then((value) => {
+//     console.log('Program completed');
+// }).catch(() => {
+//   console.log('program fails')
+// })
+
+console.log('program started');
+
+const promise = new Promise((resolve, reject) => {
+    setTimeout(() => {
+        resolve();
+    }, 3000);
 });
 
-const recordVideoTwo = new Promise((resolve) => {
-  resolve("video 2 recorder");
-});
 
-const recordVideoTree = new Promise((resolve) => {
-  resolve("video 3 recorder");
-});
+promise.then(() => {
+    console.log('step 1 completed');
 
-Promise.all([
-  recordVideoOne,
-  recordVideoTwo,
-  recordVideoTree
-]).then((messages) =>  {
-  console.log(messages)
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            resolve('step 2 is completed')
+        }, 3000)
+    });
+}).then((value) => {
+  console.log(value);
 })
 
 </script>
